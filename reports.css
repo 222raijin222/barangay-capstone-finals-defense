@@ -1,0 +1,255 @@
+:root {
+    --sidebar-width: 250px;
+    --primary-blue: #1d3b71;
+    --dark-blue: #2980b9;
+    --light-blue: #7da2ce;
+    --dark-color: #2c3e50;
+    --white: #ffffff;
+    --danger-color: #e74c3c;
+    --success-color: #2ecc71;
+    --warning-color: #f39c12;
+    --gray-light: #f0f0f0;
+    --gray-medium: #e0e0e0;
+    --gray-dark: #666;
+}
+
+/* ===== Base Reset ===== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--light-blue);
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ===== Buttons ===== */
+.login-btn,
+.logout-btn,
+button,
+.filter button {
+    display: inline-block;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.login-btn {
+    padding: 8px 15px;
+    background-color: var(--primary-blue);
+    color: var(--white);
+}
+
+.logout-btn {
+    padding: 8px 15px;
+    background-color: var(--danger-color);
+    color: var(--white);
+    font-size: 0.8rem;
+}
+.logout-btn:hover { background-color: #c0392b; }
+
+button {
+    background: var(--primary-blue);
+    color: var(--white);
+    padding: 10px 16px;
+    border-radius: 6px;
+    margin-top: 10px;
+}
+button:hover { background: var(--dark-blue); }
+
+/* ===== Sidebar ===== */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--dark-color);
+    color: var(--white);
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100%;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+}
+.sidebar-header {
+    padding: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    text-align: center;
+}
+.sidebar-header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--white);
+}
+.sidebar-header h2 {
+    font-size: 1.1rem;
+    margin: 10px 0;
+    color: var(--white);
+    font-weight: normal;
+    line-height: 1.4;
+}
+.sidebar-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.sidebar-nav a {
+    color: var(--white);
+    text-decoration: none;
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    font-size: 14px;
+    transition: background-color 0.3s;
+}
+.sidebar-nav a:hover { background-color: rgba(255, 255, 255, 0.08); }
+.sidebar-nav a.active {
+    background-color: #2a4163;
+    font-weight: bold;
+    border-left: 4px solid var(--primary-blue);
+    padding-left: 16px;
+}
+.sidebar-nav i {
+    margin-right: 10px;
+    width: 18px;
+    text-align: center;
+}
+.header-logo {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 10px;
+}
+
+/* ===== Main Content ===== */
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding: 20px;
+    min-height: 100vh;
+    background: var(--light-blue);
+}
+h1 {
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+}
+textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid var(--gray-medium);
+    font-size: 15px;
+    background: var(--white);
+}
+.success {
+    background: #d4edda;
+    color: #155724;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+}
+
+/* ===== Message Card Design ===== */
+.inbox-container {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+.message-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+.message-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.15);
+}
+.message-content {
+    flex: 1;
+    color: var(--dark-color);
+}
+.message-content p {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+.timestamp {
+    font-size: 12px;
+    color: var(--gray-dark);
+    margin-top: 8px;
+    display: block;
+}
+.pinned-icon {
+    font-size: 13px;
+    color: var(--primary-blue);
+    font-weight: bold;
+    margin-bottom: 6px;
+    display: inline-block;
+}
+.message-actions {
+    display: flex;
+    gap: 10px;
+    margin-left: 15px;
+}
+.message-actions .action-btn {
+    background: var(--gray-light);
+    padding: 8px;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: background 0.3s;
+    color: var(--primary-blue);
+}
+.message-actions .action-btn:hover {
+    background: var(--primary-blue);
+    color: var(--white);
+}
+
+/* ===== States ===== */
+.message-card.starred { border-left: 4px solid gold; }
+.message-card.pinned {
+    border-left: 4px solid var(--primary-blue);
+    background: #fffdf0;
+}
+
+/* ===== Inbox Header & Filters ===== */
+.inbox-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.inbox-header h2 {
+    color: var(--primary-blue);
+    font-size: 20px;
+    margin: 0;
+}
+.inbox-header .filter { display: flex; gap: 10px; }
+.filter button {
+    padding: 6px 12px;
+    font-size: 13px;
+    background: var(--primary-blue);
+    color: var(--white);
+}
+.filter button:hover { background: var(--dark-blue); }
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .sidebar { width: 100%; position: relative; height: auto; }
+    .main-content { margin-left: 0; }
+}
+@media (max-width: 480px) {
+    .message-actions { flex-direction: column; }
+    .action-btn { width: 100%; justify-content: center; }
+}
